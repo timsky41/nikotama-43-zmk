@@ -1,0 +1,4 @@
+config SHIELD_NIKOTAMA_43_LEFT
+    def_bool $(shields_list_contains,nikotama_43_left)
+config SHIELD_NIKOTAMA_43_RIGHT
+    def_bool $(shields_list_contains,nikotama_43_right)

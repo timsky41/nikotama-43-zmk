@@ -1,0 +1,14 @@
+
+if SHIELD_NIKOTAMA_43_RIGHT
+
+config ZMK_KEYBOARD_NAME
+    default "nikotama_43"
+
+endif
+
+if SHIELD_NIKOTAMA_43_LEFT || SHIELD_NIKOTAMA_43_RIGHT
+
+config ZMK_SPLIT
+    default y
+
+endif

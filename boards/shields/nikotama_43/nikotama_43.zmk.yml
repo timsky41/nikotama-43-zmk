@@ -1,0 +1,14 @@
+
+file_format: "1"
+id: nikotama_43
+name: nikotama_43
+type: shield
+features:
+  - keys
+  - studio
+outputs:
+  - usb
+  - ble
+siblings:
+  - nikotama_43_left
+  - nikotama_43_right
