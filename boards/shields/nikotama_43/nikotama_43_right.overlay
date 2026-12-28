@@ -46,7 +46,7 @@
     trackball_listener: trackball_listener {
         compatible = "zmk,input-listener";
         device = <&trackball>;
-        input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>;
+        input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>, <&zip_temp_layer 5 2000>;
     };
 
 
@@ -65,8 +65,15 @@
         compatible = "zmk,input-listener";
         device = <&trackpoint_split>;
         status = "okay";
-        input-processors = <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>;
+        input-processors = <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>, <&zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT)>, <&zip_temp_layer 5 2000>;
     };
+};
+
+/* オートマウスレイヤー: キー入力直後(200ms以内)はレイヤー5に切り替えない。
+   レイヤー5でクリックに使うキー(S D F / J K L)を押している間は維持する */
+&zip_temp_layer {
+    require-prior-idle-ms = <200>;
+    excluded-positions = <14 15 16 19 20 21>;
 };
 
 &physical_layout0 {
