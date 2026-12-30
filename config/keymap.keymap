@@ -1,6 +1,8 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/outputs.h>
 
 /*
  * Nikotama_43 keymap
@@ -61,13 +63,14 @@
             >;
         };
 
-        // Layer 4: ファンクション(ZENのこの画面を再現。Nの下のBackspace長押しで有効)
+        // Layer 4: ファンクション + Bluetooth切り替え(Nの下のBackspace長押しで有効)
+        //   A=接続先1 S=接続先2 D=接続先3 F=接続先4 G=接続先5 / Z=現在の接続先の登録を消す X=USB/Bluetooth切替
         layer_4 {
             display-name = "Fn";
             bindings = <
                 &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6      &kp F7  &kp F8  &kp F9  &kp F10  &kp F11  &kp F12
-                &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans   &trans   &trans
-                &trans  &trans  &trans  &trans  &kp BSPC  &kp DEL   &trans  &trans  &trans  &trans   &trans   &trans
+                &trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &trans  &trans  &trans  &trans   &trans   &trans
+                &trans  &bt BT_CLR  &out OUT_TOG  &trans  &kp BSPC  &kp DEL   &trans  &trans  &trans  &trans   &trans   &trans
                 &trans  &trans  &trans  &trans                      &trans  &trans  &kp DEL
             >;
         };
