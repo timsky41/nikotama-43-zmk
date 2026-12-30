@@ -19,73 +19,93 @@
     keymap {
         compatible = "zmk,keymap";
 
-        // Layer 0: 基本(QWERTY)
+        // Base
+        //  ⇥/Gui     Q       W       E       R       T               Y       U       I       O       P       -
+        // Esc/C…     A       S       D       F       G               H       J       K       L       ;       '
+        //    ⇧       Z       X       C       V       B               N       M       ,       .       /      R⇧
+        //   Alt     Gui                   ␣/Sym…  LANG1…           ⌫/Fn   ⏎/Nav2                            Del
         layer_0 {
             display-name = "Base";
             bindings = <
-                &mt LGUI TAB   &kp Q  &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &kp I      &kp O    &kp P      &kp MINUS
-                &mt LCTRL ESC  &kp A  &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &kp SEMI   &kp SQT
-                &kp LSHIFT     &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH   &kp RSHIFT
-                &kp LALT  &kp LGUI  &lt 1 SPACE  &lt 2 LANG1           &lt 4 BSPC  &lt 3 RET  &kp DEL
+                &mt LGUI TAB   &kp Q     &kp W        &kp E        &kp R       &kp T      &kp Y    &kp U  &kp I      &kp O    &kp P     &kp MINUS
+                &mt LCTRL ESC  &kp A     &kp S        &kp D        &kp F       &kp G      &kp H    &kp J  &kp K      &kp L    &kp SEMI  &kp SQT
+                &kp LSHIFT     &kp Z     &kp X        &kp C        &kp V       &kp B      &kp N    &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp RSHIFT
+                &kp LALT       &kp LGUI  &lt 1 SPACE  &lt 2 LANG1  &lt 4 BSPC  &lt 3 RET  &kp DEL
             >;
         };
 
-        // Layer 1: 数字・記号(ZENのLayer 1を再現)
+        // Symbol
+        //  Esc    1     2     3     4     5           6     7     8     9     0     =
+        //   ▽    ⇧1    ⇧2    ⇧3    ⇧4    ⇧5          ⇧6    ⇧7    ⇧8    ⇧9    ⇧0     [
+        //   ▽    ◆Z    ⇧◆Z   ⌥◆V    ⌫    Del         ⌥/    ⇧◆4   ⇧-     \     /     ]
+        //   ▽     ▽                 ▽     ▽          Del    ⏎                      ⌥F4
         layer_1 {
             display-name = "Symbol";
             bindings = <
-                &kp ESC  &kp N1       &kp N2          &kp N3           &kp N4    &kp N5        &kp N6        &kp N7          &kp N8        &kp N9    &kp N0    &kp EQUAL
-                &trans   &kp LS(N1)   &kp LS(N2)      &kp LS(N3)       &kp LS(N4) &kp LS(N5)   &kp LS(N6)    &kp LS(N7)      &kp LS(N8)    &kp LS(N9) &kp LS(N0) &kp LBKT
-                &trans   &kp LG(Z)    &kp LS(LG(Z))   &kp LA(LG(V))    &kp BSPC  &kp DEL       &kp LA(FSLH)  &kp LS(LG(N4))  &kp LS(MINUS) &kp BSLH  &kp FSLH  &kp RBKT
-                &trans  &trans  &trans  &trans                         &kp DEL  &kp RET  &kp LA(F4)
+                &kp ESC  &kp N1      &kp N2         &kp N3         &kp N4      &kp N5      &kp N6        &kp N7          &kp N8         &kp N9      &kp N0      &kp EQUAL
+                &trans   &kp LS(N1)  &kp LS(N2)     &kp LS(N3)     &kp LS(N4)  &kp LS(N5)  &kp LS(N6)    &kp LS(N7)      &kp LS(N8)     &kp LS(N9)  &kp LS(N0)  &kp LBKT
+                &trans   &kp LG(Z)   &kp LS(LG(Z))  &kp LA(LG(V))  &kp BSPC    &kp DEL     &kp LA(FSLH)  &kp LS(LG(N4))  &kp LS(MINUS)  &kp BSLH    &kp FSLH    &kp RBKT
+                &trans   &trans      &trans         &trans         &kp DEL     &kp RET     &kp LA(F4)
             >;
         };
 
-        // Layer 2: 矢印・テンキー(ZENのLayer 2を再現)
+        // Nav
+        //    ⇥    msc S…    End      ↑     Home    PgUp             ⇧-      kp7     kp8     kp9      =    KP_NU…
+        //    ▽    msc S…     ←       ↓       →     PgDn             kp.     kp4     kp5     kp6   KP_SL…    kp−
+        //    ▽      ◆Z      ⇧◆Z     ⇧-       ⌫      Del             kp0     kp1     kp2     kp3   KP_AS…    kp+
+        //    ▽       ▽                       ▽       ▽               ⌫       ⏎                              Del
         layer_2 {
             display-name = "Nav";
             bindings = <
-                &kp TAB  &msc SCRL_UP    &kp END   &kp UP    &kp HOME   &kp PG_UP      &kp LS(MINUS)  &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp EQUAL        &kp KP_NUMLOCK
-                &trans   &msc SCRL_DOWN  &kp LEFT  &kp DOWN  &kp RIGHT  &kp PG_DN      &kp KP_DOT     &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_SLASH     &kp KP_MINUS
-                &trans   &kp LG(Z)  &kp LS(LG(Z))  &kp LS(MINUS)  &kp BSPC  &kp DEL     &kp KP_N0      &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_ASTERISK  &kp KP_PLUS
-                &trans  &trans  &trans  &trans                              &kp BSPC  &kp RET  &kp DEL
+                &kp TAB  &msc SCRL_UP    &kp END        &kp UP         &kp HOME   &kp PG_UP  &kp LS(MINUS)  &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp EQUAL        &kp KP_NUMLOCK
+                &trans   &msc SCRL_DOWN  &kp LEFT       &kp DOWN       &kp RIGHT  &kp PG_DN  &kp KP_DOT     &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_SLASH     &kp KP_MINUS
+                &trans   &kp LG(Z)       &kp LS(LG(Z))  &kp LS(MINUS)  &kp BSPC   &kp DEL    &kp KP_N0      &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_ASTERISK  &kp KP_PLUS
+                &trans   &trans          &trans         &trans         &kp BSPC   &kp RET    &kp DEL
             >;
         };
 
-        // Layer 3: ナビ(ZENのこの画面を再現。Mの下のEnter長押しで有効)
+        // Nav2
+        //    ▽       ▽       ▽       ▽       ▽       ▽             PgUp    Home      ↑      End      0       `
+        //    ▽       ▽       ▽       ▽       ▽       ▽             PgDn      ←       ↓       →      ◆[      ◆`
+        //    ▽       ▽       ▽       ▽       ⌫      Del           msc S…  msc S…     ▽       ▽      ◆]       ▽
+        //    ▽       ▽                       ▽       ▽               ▽       ▽                              Del
         layer_3 {
             display-name = "Nav2";
             bindings = <
-                &trans  &trans  &trans  &trans  &trans  &trans      &kp PG_UP  &kp HOME  &kp UP    &kp END    &kp N0         &kp GRAVE
-                &trans  &trans  &trans  &trans  &trans  &trans      &kp PG_DN  &kp LEFT  &kp DOWN  &kp RIGHT  &kp LG(LBKT)   &kp LG(GRAVE)
-                &trans  &trans  &trans  &trans  &kp BSPC  &kp DEL    &msc SCRL_LEFT  &msc SCRL_RIGHT  &trans  &trans  &kp LG(RBKT)  &trans
-                &trans  &trans  &trans  &trans                      &trans  &trans  &kp DEL
+                &trans  &trans  &trans  &trans  &trans    &trans   &kp PG_UP       &kp HOME         &kp UP    &kp END    &kp N0        &kp GRAVE
+                &trans  &trans  &trans  &trans  &trans    &trans   &kp PG_DN       &kp LEFT         &kp DOWN  &kp RIGHT  &kp LG(LBKT)  &kp LG(GRAVE)
+                &trans  &trans  &trans  &trans  &kp BSPC  &kp DEL  &msc SCRL_LEFT  &msc SCRL_RIGHT  &trans    &trans     &kp LG(RBKT)  &trans
+                &trans  &trans  &trans  &trans  &trans    &trans   &kp DEL
             >;
         };
 
-        // Layer 4: ファンクション + Bluetooth切り替え(Nの下のBackspace長押しで有効)
-        //   A=接続先1 S=接続先2 D=接続先3 F=接続先4 G=接続先5 / Z=現在の接続先の登録を消す X=USB/Bluetooth切替
+        // Fn
+        //   F1      F2      F3      F4      F5      F6              F7      F8      F9      F10     F11     F12
+        //    ▽    bt SE…  bt SE…  bt SE…  bt SE…  bt SE…             ▽       ▽       ▽       ▽       ▽       ▽
+        //    ▽    bt CLR  out T…     ▽       ⌫      Del              ▽       ▽       ▽       ▽       ▽       ▽
+        //    ▽       ▽                       ▽       ▽               ▽       ▽                              Del
         layer_4 {
             display-name = "Fn";
             bindings = <
-                &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6      &kp F7  &kp F8  &kp F9  &kp F10  &kp F11  &kp F12
-                &trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &trans  &trans  &trans  &trans   &trans   &trans
-                &trans  &bt BT_CLR  &out OUT_TOG  &trans  &kp BSPC  &kp DEL   &trans  &trans  &trans  &trans   &trans   &trans
-                &trans  &trans  &trans  &trans                      &trans  &trans  &kp DEL
+                &kp F1  &kp F2        &kp F3        &kp F4        &kp F5        &kp F6        &kp F7   &kp F8  &kp F9  &kp F10  &kp F11  &kp F12
+                &trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &trans   &trans  &trans  &trans   &trans   &trans
+                &trans  &bt BT_CLR    &out OUT_TOG  &trans        &kp BSPC      &kp DEL       &trans   &trans  &trans  &trans   &trans   &trans
+                &trans  &trans        &trans        &trans        &trans        &trans        &kp DEL
             >;
         };
 
-        // Layer 5: オートマウスレイヤー(トラックボール/スティックを動かすと自動で有効になる)
-        //   左手: S=中クリック D=右クリック F=左クリック
-        //   右手: J=左クリック K=右クリック L=中クリック
-        //   ※ここに置いたキーの位置番号(14 15 16 19 20 21)を、右手overlayのexcluded-positionsにも書いてあります
+        // Mouse
+        //    ▽       ▽       ▽       ▽       ▽       ▽               ▽       ▽       ▽       ▽       ▽       ▽
+        //    ▽       ▽       ▽       ▽       ▽       ▽               ▽    mkp L…  mkp M…  mkp R…     ▽       ▽
+        //    ▽       ▽       ▽       ▽       ▽       ▽               ▽       ▽       ▽       ▽       ▽       ▽
+        //    ▽       ▽                       ▽       ▽               ▽       ▽                               ▽
         layer_5 {
             display-name = "Mouse";
             bindings = <
-                &trans  &trans  &trans         &trans         &trans         &trans      &trans  &trans  &trans  &trans  &trans  &trans
-                &trans  &trans  &mkp MCLK      &mkp RCLK      &mkp LCLK      &trans      &trans  &mkp LCLK  &mkp RCLK  &mkp MCLK  &trans  &trans
-                &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
-                &trans  &trans  &trans  &trans                      &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans     &trans     &trans     &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &mkp LCLK  &mkp MCLK  &mkp RCLK  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans     &trans     &trans     &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
     };
